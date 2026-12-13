@@ -19,11 +19,17 @@ const int dx[] = {-1, 1, 0, 0}, dy[] = {0, 0, -1, 1};
 const int dx8[] = {-1, -1, -1, 0, 0, 1, 1, 1};
 const int dy8[] = {-1, 0, 1, -1, 1, -1, 0, 1};
 
-#ifdef DOFFLINE
-#define debug(x) cerr << "[" << __LINE__ << "] " << #x << " = " << (x) << '\n'
+#ifdef OFFLINE
+#define dbg(x) cerr << #x << "=" << (x) << endl
+#define dbg2(x, y) cerr << #x << "=" << (x) << ", " << #y << "=" << (y) << endl
+mt19937 rng((uint32_t)chrono::steady_clock::now().time_since_epoch().count());
+int rnd(int l, int r) { return uniform_int_distribution<int>(l, r)(rng); }
+ll rndll(ll l, ll r) { return uniform_int_distribution<ll>(l, r)(rng); }
 #else
-#define debug(x)
+#define dbg(x) ((void)0)
+#define dbg2(x, y) ((void)0)
 #endif
+
 ll flr(ll a, ll b) { return a / b - ((a ^ b) < 0 && a % b); }
 ll cil(ll a, ll b) { return a / b + ((a ^ b) >= 0 && a % b); }
 
