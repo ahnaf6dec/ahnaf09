@@ -1,0 +1,5 @@
+g++ prog.cpp -O2 -o prog && ./prog
+g++ -std=c++20 -O2 -g -Wall -Wextra -Wshadow -DOFFLINE -fsanitize=address,undefined -fno-sanitize-recover=all prog.cpp -o prog && ./prog
+g++ -std=c++20 -O2 -Wall -Wextra -DOFFLINE prog.cpp -o prog && time ./prog
+g++ -std=c++20 -O2 -g -Wall -Wextra -Wshadow -DOFFLINE -fsanitize=address,undefined -fno-sanitize-recover=all prog.cpp -o prog && ./prog < input.txt > output.txt && cat output.txt
+g++ -std=c++20 -O0 -g -Wall -Wextra -Wshadow -DOFFLINE -D_GLIBCXX_DEBUG -fsanitize=address,undefined -fno-sanitize-recover=all prog.cpp -o prog && ./prog
