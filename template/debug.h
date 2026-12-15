@@ -7,16 +7,8 @@ using namespace std;
 
 #ifdef OFFLINE
 
-// ==========================================
-// 1. Filename Helper
-// ==========================================
-
 #define FILE_NAME_ONLY \
   (strrchr(__FILE__, '/') ? strrchr(__FILE__, '/') + 1 : __FILE__)
-
-// ==========================================
-// 2. Primitive Data Types
-// ==========================================
 
 void __print(int x) { cerr << x; }
 void __print(long x) { cerr << x; }
@@ -36,10 +28,6 @@ void __print(const string& x) { cerr << '"' << x << '"'; }
 
 void __print(bool x) { cerr << (x ? "true" : "false"); }
 
-// ==========================================
-// 3. Pair
-// ==========================================
-
 template <typename T, typename U>
 void __print(const pair<T, U>& p) {
   cerr << "{ ";
@@ -48,10 +36,6 @@ void __print(const pair<T, U>& p) {
   __print(p.second);
   cerr << " }";
 }
-
-// ==========================================
-// 4. Tuple
-// ==========================================
 
 template <typename Tuple, size_t... I>
 void __print_tuple(const Tuple& t, index_sequence<I...>) {
@@ -68,10 +52,6 @@ template <typename... T>
 void __print(const tuple<T...>& t) {
   __print_tuple(t, index_sequence_for<T...>{});
 }
-
-// ==========================================
-// 5. STL Containers
-// ==========================================
 
 template <typename T>
 void __print(const T& x)
@@ -94,10 +74,6 @@ void __print(const T& x)
   cerr << " }";
 }
 
-// ==========================================
-// 6. Stack
-// ==========================================
-
 template <typename T, typename Container>
 void __print(stack<T, Container> s) {
   cerr << "{ ";
@@ -116,10 +92,6 @@ void __print(stack<T, Container> s) {
   cerr << " }";
 }
 
-// ==========================================
-// 7. Queue
-// ==========================================
-
 template <typename T, typename Container>
 void __print(queue<T, Container> q) {
   cerr << "{ ";
@@ -137,11 +109,6 @@ void __print(queue<T, Container> q) {
 
   cerr << " }";
 }
-
-// ==========================================
-// 8. Priority Queue
-// ==========================================
-
 template <typename T, typename Container, typename Compare>
 void __print(priority_queue<T, Container, Compare> q) {
   cerr << "{ ";
@@ -159,22 +126,11 @@ void __print(priority_queue<T, Container, Compare> q) {
 
   cerr << " }";
 }
-
-// ==========================================
-// 9. Bitset
-// ==========================================
-
 template <size_t N>
 void __print(const bitset<N>& b) {
   cerr << b;
 }
-
-// ==========================================
-// 10. Multiple Variables
-// ==========================================
-
 void _print() { cerr << '\n'; }
-
 template <typename T, typename... V>
 void _print(const T& t, const V&... v) {
   __print(t);
@@ -185,10 +141,6 @@ void _print(const T& t, const V&... v) {
 
   _print(v...);
 }
-
-// ==========================================
-// 11. Debug Macro
-// ==========================================
 
 #define debug(...)                                                           \
   do {                                                                       \

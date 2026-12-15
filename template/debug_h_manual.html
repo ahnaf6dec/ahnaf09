@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>debug.h — Competitive Programming Manual</title>
+<style>
+:root{
+  --bg:#f5f7fb;--surface:#fff;--surface-2:#f0f3f8;--text:#182230;
+  --muted:#637083;--border:#dce3ec;--accent:#315efb;--accent-soft:#e9efff;
+  --code:#111827;--code-text:#e5edf8;--green:#13845b;--shadow:0 12px 32px rgba(24,34,48,.07)
+}
+@media(prefers-color-scheme:dark){
+:root{--bg:#0c111b;--surface:#131c2a;--surface-2:#1a2636;--text:#e8eef7;--muted:#9aabc0;--border:#2a394d;--accent:#8ba7ff;--accent-soft:#202d4c;--code:#080d15;--code-text:#e5edf8;--green:#65d6a7;--shadow:0 12px 32px rgba(0,0,0,.22)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{max-width:1180px;margin:auto;padding:34px 24px 70px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:34px}
+aside{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto}
+.brand{font-weight:800;font-size:18px;letter-spacing:-.4px;margin-bottom:5px}
+.brand span{color:var(--accent)}
+.side-note{font-size:12px;color:var(--muted);margin-bottom:25px}
+nav a{display:block;padding:7px 11px;margin:2px 0;border-radius:8px;color:var(--muted);font-size:13px}
+nav a:hover{background:var(--surface-2);color:var(--text);text-decoration:none}
+main{min-width:0}
+.hero{padding:35px 38px;background:linear-gradient(125deg,var(--surface),var(--accent-soft));border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);margin-bottom:25px}
+.eyebrow{text-transform:uppercase;letter-spacing:1.7px;font-size:11px;font-weight:800;color:var(--accent)}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-2px;margin:10px 0 14px}
+.hero p{max-width:720px;color:var(--muted);font-size:16px;margin:0}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.pill{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:650}
+section{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:25px 28px;margin:18px 0;box-shadow:var(--shadow);scroll-margin-top:20px}
+h2{font-size:22px;letter-spacing:-.5px;margin:0 0 12px}
+h3{font-size:16px;margin:22px 0 8px}
+p{margin:8px 0 13px}
+.muted{color:var(--muted)}
+.callout{padding:13px 15px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:8px;margin:15px 0}
+.good{color:var(--green);font-weight:700}
+pre{position:relative;overflow:auto;background:var(--code);color:var(--code-text);padding:18px;border-radius:11px;font:13px/1.6 "SFMono-Regular",Consolas,"Liberation Mono",monospace;margin:12px 0 16px;tab-size:4}
+code{font-family:"SFMono-Regular",Consolas,monospace}
+.inline{background:var(--surface-2);padding:2px 6px;border-radius:5px;font-size:.92em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:var(--surface-2);padding:14px;border-radius:11px}
+.tile strong{display:block;margin-bottom:3px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.7px}
+.copybar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
+button{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:8px 12px;border-radius:8px;font-weight:650;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:22px}
+@media(max-width:800px){.layout{display:block;padding:18px 14px 45px}aside{position:static;max-height:none;margin-bottom:20px}nav{display:flex;overflow:auto;gap:4px;padding-bottom:5px}nav a{white-space:nowrap}.side-note{margin-bottom:8px}.hero{padding:27px 23px}section{padding:21px 18px}.grid{grid-template-columns:1fr}}
+@media print{body{background:white;color:#111}.layout{display:block;max-width:none;padding:0}aside{display:none}.hero,section{box-shadow:none;break-inside:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere}button{display:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand"><span>ahnaf09</span> / debug.h</div>
+  <div class="side-note">C++20 · Competitive Programming</div>
+  <nav aria-label="Manual sections">
+    <a href="#overview">Overview</a>
+    <a href="#setup">1. Setup</a>
+    <a href="#compile">2. Compile modes</a>
+    <a href="#usage">3. Basic usage</a>
+    <a href="#supported">4. Supported types</a>
+    <a href="#output">5. Reading output</a>
+    <a href="#pitfalls">6. Pitfalls</a>
+    <a href="#reference">7. Full header</a>
+  </nav>
+</aside>
+
+<main>
+<header class="hero" id="overview">
+  <div class="eyebrow">Developer documentation</div>
+  <h1>A practical manual for <code>debug.h</code></h1>
+  <p>A lightweight, reusable C++20 debugging header for local problem solving. It prints variable names, values, source filenames, and line numbers to <code>stderr</code>, while compiling to a no-op when <code>OFFLINE</code> is not defined.</p>
+  <div class="pills"><span class="pill">C++20</span><span class="pill">OFFLINE switch</span><span class="pill">stderr output</span><span class="pill">STL-friendly</span></div>
+</header>
+
+<section>
+  <h2>What this header does</h2>
+  <div class="grid">
+    <div class="tile"><strong>Source location</strong><span class="muted">Shows the source filename and line number for each debug call.</span></div>
+    <div class="tile"><strong>Readable values</strong><span class="muted">Formats primitive values, pairs, tuples, and iterable containers.</span></div>
+    <div class="tile"><strong>Container adaptors</strong><span class="muted">Prints copies of stacks, queues, and priority queues.</span></div>
+    <div class="tile"><strong>Safe submission mode</strong><span class="muted">Debug calls disappear unless <code>OFFLINE</code> is defined.</span></div>
+  </div>
+  <div class="callout"><strong>Design rule:</strong> diagnostics go to <code>cerr</code> (standard error), not <code>cout</code>. This keeps normal problem output separate.</div>
+</section>
+
+<section id="setup">
+  <h2>1. Setup</h2>
+  <ol>
+    <li>Create a file named <code class="inline">debug.h</code> in your templates directory.</li>
+    <li>Include it in your solution after or alongside your standard headers.</li>
+    <li>Define <code class="inline">OFFLINE</code> only for local compilation.</li>
+  </ol>
+  <pre><code>CP/
+├── debug.h
+└── main.cpp</code></pre>
+  <pre><code>#include &lt;bits/stdc++.h&gt;
+#include "debug.h"
+
+using namespace std;
+
+int main() {
+    int n = 5;
+    vector&lt;int&gt; a = {1, 2, 3, 4, 5};
+
+    debug(n);
+    debug(a);
+}</code></pre>
+</section>
+
+<section id="compile">
+  <h2>2. Compile modes</h2>
+  <h3>Local development — debugging enabled</h3>
+  <pre><code>g++ -std=c++20 -O2 -Wall -Wextra -DOFFLINE main.cpp -o main
+./main</code></pre>
+  <h3>Online judge — debugging disabled</h3>
+  <pre><code>g++ -std=c++20 -O2 -Wall -Wextra main.cpp -o main</code></pre>
+  <p><span class="good">Enabled:</span> <code class="inline">OFFLINE</code> is defined, so <code class="inline">debug(...)</code> prints diagnostics.</p>
+  <p><strong>Disabled:</strong> without <code class="inline">OFFLINE</code>, the macro expands to nothing. The arguments are not evaluated.</p>
+</section>
+
+<section id="usage">
+  <h2>3. Basic usage</h2>
+  <p>Pass one or more variables to <code class="inline">debug()</code>. The macro stringifies the argument list, so the variable names appear beside their values.</p>
+  <pre><code>int n = 7;
+long long total = 10000000000LL;
+string name = "Ahnaf";
+bool found = true;
+
+debug(n);
+debug(total, name, found);</code></pre>
+  <p>Example output (line numbers depend on your file):</p>
+  <pre><code>[main.cpp:8] n = 7
+[main.cpp:9] total, name, found = 10000000000, "Ahnaf", true</code></pre>
+  <h3>Nested containers and pairs</h3>
+  <pre><code>vector&lt;vector&lt;int&gt;&gt; graph = {
+    {1, 2},
+    {0, 3}
+};
+
+pair&lt;int, string&gt; item = {4, "node"};
+
+debug(graph);
+debug(item);</code></pre>
+  <h3>Queue-like structures</h3>
+  <pre><code>stack&lt;int&gt; st;
+st.push(10);
+st.push(20);
+
+queue&lt;int&gt; q;
+q.push(3);
+q.push(8);
+
+priority_queue&lt;int&gt; pq;
+pq.push(5);
+pq.push(12);
+
+debug(st);
+debug(q);
+debug(pq);</code></pre>
+  <div class="callout">The adaptor overloads take their arguments by value. Printing them removes elements from the local copy, not from your original stack, queue, or priority queue.</div>
+</section>
+
+<section id="supported">
+  <h2>4. Supported types</h2>
+  <table>
+    <thead><tr><th>Category</th><th>Examples</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Primitive</td><td><code>int</code>, <code>long long</code>, floating-point, <code>char</code>, <code>bool</code></td><td>Strings and C strings are quoted.</td></tr>
+      <tr><td>Pair / tuple</td><td><code>pair&lt;int,int&gt;</code>, <code>tuple&lt;...&gt;</code></td><td>Nested values are printed recursively.</td></tr>
+      <tr><td>Iterable STL containers</td><td><code>vector</code>, <code>array</code>, <code>deque</code>, <code>set</code>, <code>map</code>, <code>unordered_map</code></td><td>Any type exposing <code>begin()</code> and <code>end()</code> can match the generic overload.</td></tr>
+      <tr><td>Container adaptors</td><td><code>stack</code>, <code>queue</code>, <code>priority_queue</code></td><td>Printed from a copy.</td></tr>
+      <tr><td>Bitset</td><td><code>bitset&lt;N&gt;</code></td><td>Printed as its bit sequence.</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">The header is intended for common CP types. Custom structs, enums, raw pointers, and non-iterable custom classes need their own <code>__print()</code> overload.</p>
+</section>
+
+<section id="output">
+  <h2>5. Reading the output</h2>
+  <pre><code>[main.cpp:42] dp = { 0, 1, 1, 2, 3 }
+[main.cpp:43] edge = { 2, 5 }
+[main.cpp:44] visited = { true, false, true }</code></pre>
+  <ul>
+    <li><code class="inline">main.cpp</code> — source filename (basename only).</li>
+    <li><code class="inline">42</code> — line where <code class="inline">debug(dp)</code> appears.</li>
+    <li><code class="inline">dp</code> — original expression passed to the macro.</li>
+    <li>The value after <code class="inline">=</code> — formatted representation.</li>
+  </ul>
+  <p>Because output uses <code class="inline">cerr</code>, it is usually visible in the terminal even when standard output is redirected.</p>
+</section>
+
+<section id="pitfalls">
+  <h2>6. Pitfalls and practical notes</h2>
+  <ul>
+    <li><strong>Do not submit with <code>OFFLINE</code> defined.</strong> Use a separate local build command or build task.</li>
+    <li><strong>Printing costs time.</strong> Large vectors, maps, or graphs can produce huge output and slow down a solution. Remove or disable diagnostics before performance testing.</li>
+    <li><strong>Commas inside expressions:</strong> macro arguments are separated by commas. Wrap a compound expression in parentheses when necessary, for example <code class="inline">debug((make_pair(a, b)))</code>.</li>
+    <li><strong>Unordered containers:</strong> their iteration order is unspecified, so output order may vary between runs.</li>
+    <li><strong>Filename:</strong> the header below handles both Unix-style <code class="inline">/</code> and Windows-style <code class="inline">\</code> path separators.</li>
+    <li><strong>Complexity:</strong> printing a container with <em>n</em> elements takes O(n) time. Adaptors are copied before printing, which can require O(n) additional space.</li>
+  </ul>
+</section>
+
+<section id="reference">
+  <h2>7. Full <code>debug.h</code> reference</h2>
+  <p class="muted">This is the complete header documented above. Save the code block as <code class="inline">debug.h</code>.</p>
+  <div class="copybar"><strong>Complete source · C++20</strong><button onclick="copyCode()" type="button">Copy code</button></div>
+  <pre id="source"><code>#ifndef DEBUG_H
+#define DEBUG_H
+
+#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+#ifdef OFFLINE
+
+// Filename only: supports both '/' and '\\'.
+inline const char* debug_file_name(const char* path) {
+    const char* file = path;
+    for (const char* p = path; *p; ++p) {
+        if (*p == '/' || *p == '\\\\') file = p + 1;
+    }
+    return file;
+}
+
+// 1. Primitive data types
+inline void __print(int x) { cerr &lt;&lt; x; }
+inline void __print(long x) { cerr &lt;&lt; x; }
+inline void __print(long long x) { cerr &lt;&lt; x; }
+inline void __print(unsigned x) { cerr &lt;&lt; x; }
+inline void __print(unsigned long x) { cerr &lt;&lt; x; }
+inline void __print(unsigned long long x) { cerr &lt;&lt; x; }
+inline void __print(float x) { cerr &lt;&lt; x; }
+inline void __print(double x) { cerr &lt;&lt; x; }
+inline void __print(long double x) { cerr &lt;&lt; x; }
+inline void __print(char x) { cerr &lt;&lt; '\\'' &lt;&lt; x &lt;&lt; '\\''; }
+inline void __print(const char* x) { cerr &lt;&lt; '"' &lt;&lt; x &lt;&lt; '"'; }
+inline void __print(const string& x) { cerr &lt;&lt; '"' &lt;&lt; x &lt;&lt; '"'; }
+inline void __print(bool x) { cerr &lt;&lt; (x ? "true" : "false"); }
+
+// 2. Pair
+template &lt;typename T, typename U&gt;
+void __print(const pair&lt;T, U&gt;&amp; p) {
+    cerr &lt;&lt; "{ ";
+    __print(p.first);
+    cerr &lt;&lt; ", ";
+    __print(p.second);
+    cerr &lt;&lt; " }";
+}
+
+// 3. Tuple
+template &lt;typename Tuple, size_t... I&gt;
+void __print_tuple(const Tuple&amp; t, index_sequence&lt;I...&gt;) {
+    cerr &lt;&lt; "{ ";
+    size_t n = 0;
+    ((cerr &lt;&lt; (n++ ? ", " : ""), __print(get&lt;I&gt;(t))), ...);
+    cerr &lt;&lt; " }";
+}
+
+template &lt;typename... T&gt;
+void __print(const tuple&lt;T...&gt;&amp; t) {
+    __print_tuple(t, index_sequence_for&lt;T...&gt;{});
+}
+
+// 4. Iterable containers
+template &lt;typename T&gt;
+void __print(const T&amp; x)
+    requires requires { x.begin(); x.end(); }
+{
+    cerr &lt;&lt; "{ ";
+    bool first = true;
+    for (const auto&amp; v : x) {
+        if (!first) cerr &lt;&lt; ", ";
+        first = false;
+        __print(v);
+    }
+    cerr &lt;&lt; " }";
+}
+
+// 5. Stack
+template &lt;typename T, typename Container&gt;
+void __print(stack&lt;T, Container&gt; s) {
+    cerr &lt;&lt; "{ ";
+    bool first = true;
+    while (!s.empty()) {
+        if (!first) cerr &lt;&lt; ", ";
+        first = false;
+        __print(s.top());
+        s.pop();
+    }
+    cerr &lt;&lt; " }";
+}
+
+// 6. Queue
+template &lt;typename T, typename Container&gt;
+void __print(queue&lt;T, Container&gt; q) {
+    cerr &lt;&lt; "{ ";
+    bool first = true;
+    while (!q.empty()) {
+        if (!first) cerr &lt;&lt; ", ";
+        first = false;
+        __print(q.front());
+        q.pop();
+    }
+    cerr &lt;&lt; " }";
+}
+
+// 7. Priority queue
+template &lt;typename T, typename Container, typename Compare&gt;
+void __print(priority_queue&lt;T, Container, Compare&gt; q) {
+    cerr &lt;&lt; "{ ";
+    bool first = true;
+    while (!q.empty()) {
+        if (!first) cerr &lt;&lt; ", ";
+        first = false;
+        __print(q.top());
+        q.pop();
+    }
+    cerr &lt;&lt; " }";
+}
+
+// 8. Bitset
+template &lt;size_t N&gt;
+void __print(const bitset&lt;N&gt;&amp; b) {
+    cerr &lt;&lt; b;
+}
+
+// 9. Multiple values
+inline void _print() {
+    cerr &lt;&lt; '\\n';
+}
+
+template &lt;typename T, typename... V&gt;
+void _print(const T&amp; t, const V&amp;... v) {
+    __print(t);
+    if constexpr (sizeof...(v)) cerr &lt;&lt; ", ";
+    _print(v...);
+}
+
+// 10. Debug macro
+#define debug(...) \\
+    do { \\
+        cerr &lt;&lt; "[" &lt;&lt; debug_file_name(__FILE__) &lt;&lt; ":" &lt;&lt; __LINE__ &lt;&lt; "] " \\
+             &lt;&lt; #__VA_ARGS__ &lt;&lt; " = "; \\
+        _print(__VA_ARGS__); \\
+    } while (0)
+
+#else
+
+#define debug(...)
+
+#endif // OFFLINE
+#endif // DEBUG_H</code></pre>
+  <div class="callout"><strong>Tip:</strong> Keep this header in one central templates folder and include it in every local CP project. A single maintained copy prevents debugging behavior from drifting between solutions.</div>
+</section>
+
+<footer>debug.h manual · C++20 Competitive Programming · Prepared for ahnaf09</footer>
+</main>
+</div>
+<script>
+function copyCode(){
+  const text = document.querySelector('#source code').innerText;
+  const button = document.querySelector('.copybar button');
+  navigator.clipboard.writeText(text).then(()=>{
+    button.textContent='Copied';
+    setTimeout(()=>button.textContent='Copy code',1400);
+  }).catch(()=>{
+    button.textContent='Select code to copy';
+    setTimeout(()=>button.textContent='Copy code',1800);
+  });
+}
+</script>
+</body>
+</html>

@@ -20,6 +20,7 @@ const int dx8[] = {-1, -1, -1, 0, 0, 1, 1, 1};
 const int dy8[] = {-1, 0, 1, -1, 1, -1, 0, 1};
 
 #ifdef OFFLINE
+
 #define dbg(x) cerr << #x << "=" << (x) << endl
 #define dbg2(x, y) cerr << #x << "=" << (x) << ", " << #y << "=" << (y) << endl
 mt19937 rng((uint32_t)chrono::steady_clock::now().time_since_epoch().count());
